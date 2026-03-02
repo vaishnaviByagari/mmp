@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life-Saving Optimizer — Donor Hub</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🩸</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #C8102E;
+    --crimson-dark: #8B0000;
+    --crimson-light: #FF4D6D;
+    --crimson-glow: rgba(200,16,46,0.15);
+    --ivory: #1A1A1A;
+    --warm-white: #2C2C2C;
+    --charcoal: #FFFFFF;
+    --slate: #F5F5F5;
+    --muted: #888888;
+    --border: rgba(200,16,46,0.2);
+    --card-bg: #FFFFFF;
+    --success: #1A7A4A;
+    --warning: #B85C00;
+    --danger: #C8102E;
+    --pulse: #FF4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F7F7F7;
+    color: #1A1A1A;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(200,16,46,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 90%, rgba(200,16,46,0.04) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(200,16,46,0.03) 60px, rgba(200,16,46,0.03) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(200,16,46,0.03) 60px, rgba(200,16,46,0.03) 61px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--crimson);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: #1A1A1A;
+  }
+
+  .logo-text span { color: var(--crimson); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .emergency-badge {
+    background: var(--crimson);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    animation: pulse-badge 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%,100% { box-shadow: 0 0 0 0 rgba(200,16,46,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(200,16,46,0); }
+  }
+
+  .user-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 2px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .user-avatar:hover { border-color: var(--crimson); }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    padding: 1.5rem 2rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+    overflow-x: auto;
+    background: #fff;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 0.65rem 1.2rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .tab-btn:hover { color: #1A1A1A; }
+  .tab-btn.active { color: var(--crimson); border-bottom-color: var(--crimson); }
+
+  /* ===== MAIN LAYOUT ===== */
+  main {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* ===== STAT CARDS ROW ===== */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(200,16,46,0.15);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--crimson);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(200,16,46,0.4);
+    box-shadow: 0 6px 20px rgba(200,16,46,0.1);
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: #1A1A1A;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-sub {
+    font-size: 0.75rem;
+    color: #888;
+  }
+
+  .stat-sub.up { color: var(--success); }
+  .stat-sub.down { color: var(--danger); }
+
+  /* ===== SECTION TITLE ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: #1A1A1A;
+  }
+
+  .section-title span { color: var(--crimson); }
+
+  .btn {
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary {
+    background: var(--crimson);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #a50d25;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(200,16,46,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #1A1A1A;
+    border: 1px solid rgba(200,16,46,0.25);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+
+  /* ===== CONTENT GRID ===== */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 1.5rem;
+    animation: fadeUp 0.5s ease 0.1s both;
+  }
+
+  /* ===== BLOOD INVENTORY ===== */
+  .panel {
+    background: #FFFFFF;
+    border: 1px solid rgba(200,16,46,0.15);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .blood-card {
+    background: #F9F9F9;
+    border: 1px solid rgba(200,16,46,0.15);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blood-card:hover {
+    border-color: var(--crimson);
+    background: rgba(200,16,46,0.05);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(200,16,46,0.12);
+  }
+
+  .blood-type {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--crimson);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .blood-units {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: #1A1A1A;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .blood-bar {
+    height: 4px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 4px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+  }
+
+  .blood-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+
+  .status-critical { background: var(--danger); animation: blink 1s infinite; }
+  .status-low { background: #F5A623; }
+  .status-ok { background: var(--success); }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .blood-status {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== DONOR TABLE ===== */
+  .search-bar {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+    background: #F5F5F5;
+    border: 1px solid rgba(200,16,46,0.2);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    color: #1A1A1A;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--crimson); }
+  .search-input::placeholder { color: #aaa; }
+
+  .filter-select {
+    background: #F5F5F5;
+    border: 1px solid rgba(200,16,46,0.2);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    color: #1A1A1A;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .filter-select option { background: #fff; color: #1A1A1A; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(200,16,46,0.15);
+    font-weight: 500;
+  }
+
+  td {
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.85rem;
+    vertical-align: middle;
+    color: #1A1A1A;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: rgba(200,16,46,0.03); }
+
+  .blood-badge {
+    display: inline-block;
+    background: rgba(200,16,46,0.1);
+    border: 1px solid rgba(200,16,46,0.3);
+    color: var(--crimson);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 5px;
+    letter-spacing: 1px;
+  }
+
+  .source-badge {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .source-individual { background: rgba(26,122,74,0.1); color: #1A7A4A; border: 1px solid rgba(26,122,74,0.3); }
+  .source-hospital { background: rgba(41,98,255,0.1); color: #2962FF; border: 1px solid rgba(41,98,255,0.3); }
+  .source-bloodbank { background: rgba(200,16,46,0.1); color: var(--crimson); border: 1px solid rgba(200,16,46,0.3); }
+  .source-org { background: rgba(184,92,0,0.1); color: #B85C00; border: 1px solid rgba(184,92,0,0.3); }
+
+  .eligibility-badge {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .eligible { background: rgba(26,122,74,0.1); color: #1A7A4A; }
+  .deferred { background: rgba(184,92,0,0.1); color: #B85C00; }
+  .ineligible { background: rgba(200,16,46,0.1); color: var(--crimson); }
+
+  .action-btn {
+    background: none;
+    border: 1px solid rgba(200,16,46,0.2);
+    color: #888;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    margin-right: 4px;
+  }
+
+  .action-btn:hover { border-color: var(--crimson); color: var(--crimson); }
+
+  /* ===== RIGHT SIDEBAR ===== */
+  .sidebar > * { margin-bottom: 1.25rem; }
+
+  .compatibility-matrix {
+    width: 100%;
+  }
+
+  .matrix-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 0.75rem;
+  }
+
+  .compat-select {
+    width: 100%;
+    background: #F5F5F5;
+    border: 1px solid rgba(200,16,46,0.2);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    color: #1A1A1A;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 1rem;
+  }
+
+  .compat-select option { background: #fff; font-family: sans-serif; font-size: 1rem; color: #1A1A1A; }
+
+  .compat-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .compat-tag {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    letter-spacing: 1px;
+  }
+
+  .compat-can-give { background: rgba(26,122,74,0.1); color: #1A7A4A; border: 1px solid rgba(26,122,74,0.3); }
+  .compat-can-receive { background: rgba(41,98,255,0.1); color: #2962FF; border: 1px solid rgba(41,98,255,0.3); }
+
+  .compat-label {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  /* ===== ALERTS ===== */
+  .alert-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .alert-item {
+    background: #FFF5F5;
+    border: 1px solid rgba(200,16,46,0.15);
+    border-left: 3px solid var(--crimson);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    animation: slideIn 0.4s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .alert-item.warning { border-left-color: #F5A623; background: #FFFBF0; border-color: rgba(245,166,35,0.15); }
+  .alert-item.info { border-left-color: #4A90E2; background: #F0F7FF; border-color: rgba(74,144,226,0.15); }
+
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .alert-text { font-size: 0.8rem; line-height: 1.4; color: #1A1A1A; }
+  .alert-time { font-size: 0.68rem; color: #888; margin-top: 0.2rem; font-family: 'JetBrains Mono', monospace; }
+
+  /* ===== RECENT ACTIVITY ===== */
+  .activity-feed { display: flex; flex-direction: column; gap: 0; }
+
+  .activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-size: 0.8rem;
+  }
+
+  .activity-item:last-child { border-bottom: none; }
+
+  .activity-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--crimson);
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .activity-msg { color: #1A1A1A; line-height: 1.4; }
+  .activity-time { color: #888; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: #FFFFFF;
+    border: 1px solid rgba(200,16,46,0.2);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.3s;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  .modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: #1A1A1A;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+  }
+
+  .modal-close:hover { color: #1A1A1A; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    font-weight: 500;
+  }
+
+  .form-input, .form-select {
+    background: #F5F5F5;
+    border: 1px solid rgba(200,16,46,0.2);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    color: #1A1A1A;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-select:focus { border-color: var(--crimson); }
+  .form-select option { background: #fff; color: #1A1A1A; }
+
+  .form-footer {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(200,16,46,0.15);
+  }
+
+  /* ===== TABS CONTENT ===== */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ===== CAMPS SECTION ===== */
+  .camps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .camp-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(200,16,46,0.15);
+    border-radius: 14px;
+    padding: 1.25rem;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .camp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--crimson), transparent);
+  }
+
+  .camp-card:hover {
+    border-color: rgba(200,16,46,0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(200,16,46,0.12);
+  }
+
+  .camp-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .camp-meta {
+    font-size: 0.78rem;
+    color: #888;
+    margin-bottom: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .camp-stats {
+    display: flex;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(200,16,46,0.12);
+  }
+
+  .camp-stat {
+    text-align: center;
+  }
+
+  .camp-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--crimson);
+    line-height: 1;
+  }
+
+  .camp-stat-lbl {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+  }
+
+  /* ===== ANALYTICS ===== */
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .chart-panel {
+    background: #FFFFFF;
+    border: 1px solid rgba(200,16,46,0.15);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .chart-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #888;
+    margin-bottom: 1rem;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4rem;
+    height: 100px;
+  }
+
+  .bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar {
+    width: 100%;
+    background: linear-gradient(to top, var(--crimson), rgba(200,16,46,0.4));
+    border-radius: 4px 4px 0 0;
+    transition: all 1s ease;
+    min-height: 4px;
+  }
+
+  .bar-lbl {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    color: #888;
+    letter-spacing: 0.5px;
+  }
+
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .donut {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: #1A1A1A;
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #FFFFFF;
+    border: 1px solid var(--crimson);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: #1A1A1A;
+    box-shadow: 0 8px 30px rgba(200,16,46,0.15);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #888;
+  }
+
+  .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .empty-text { font-size: 0.85rem; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .inventory-grid { grid-template-columns: repeat(4, 1fr); }
+    .analytics-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    main { padding: 1rem; }
+    .inventory-grid { grid-template-columns: repeat(4, 1fr); }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: auto; }
+    header { padding: 0 1rem; }
+    .nav-tabs { padding: 1rem 1rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🩸</div>
+    <div class="logo-text">Life<span>Saver</span> — Donor Hub</div>
+  </div>
+  <div class="header-right">
+    <div class="emergency-badge">🚨 Live System</div>
+    <div class="user-avatar" title="Admin">AD</div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('overview')">📊 Overview</button>
+  <button class="tab-btn" onclick="showTab('donors')">👥 Donors & Sources</button>
+  <button class="tab-btn" onclick="showTab('camps')">🏕️ Donation Camps</button>
+  <button class="tab-btn" onclick="showTab('analytics')">📈 Analytics</button>
+</div>
+
+<main>
+
+  <!-- ===== OVERVIEW TAB ===== -->
+  <div class="tab-content active" id="tab-overview">
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Registered Donors</div>
+        <div class="stat-value">2,847</div>
+        <div class="stat-sub up">↑ 34 new this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Units Available</div>
+        <div class="stat-value">1,204</div>
+        <div class="stat-sub down">↓ 89 used today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Eligible Now</div>
+        <div class="stat-value">1,923</div>
+        <div class="stat-sub">67.5% of donors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Sources</div>
+        <div class="stat-value">48</div>
+        <div class="stat-sub">Banks, Hospitals, Orgs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Critical Groups</div>
+        <div class="stat-value" style="color: var(--crimson)">3</div>
+        <div class="stat-sub down">O-, AB-, B- low stock</div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- BLOOD INVENTORY -->
+        <div class="panel">
+          <div class="section-header">
+            <div class="section-title">Blood <span>Inventory</span></div>
+            <button class="btn btn-outline" onclick="refreshInventory()">↻ Refresh</button>
+          </div>
+          <div style="font-size: 0.75rem; color: #888; margin-bottom: 0.75rem; text-align: center;">
+            💡 Click on any blood type card to update stock levels
+          </div>
+          <div class="inventory-grid" id="inventoryGrid"></div>
+        </div>
+
+        <!-- ALERTS -->
+        <div class="panel">
+          <div class="section-header">
+            <div class="section-title">Active <span>Alerts</span></div>
+          </div>
+          <div class="alert-list" id="alertsList">
+            <div style="text-align: center; padding: 2rem; color: #888;">
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⏳</div>
+              <div>Loading alerts...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="sidebar">
+
+        <!-- COMPATIBILITY CHECKER -->
+        <div class="panel">
+          <div class="section-title" style="font-size:1.1rem; margin-bottom:0.75rem;">🔬 Compatibility <span style="color:var(--crimson)">Checker</span></div>
+          <div class="matrix-title">Select patient's blood group</div>
+          <select class="compat-select" onchange="updateCompatibility(this.value)">
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+          <div class="compat-label">Can donate to:</div>
+          <div class="compat-groups" id="canGive"></div>
+          <div class="compat-label">Can receive from:</div>
+          <div class="compat-groups" id="canReceive"></div>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <div class="panel">
+          <div class="section-title" style="font-size:1.1rem; margin-bottom:0.75rem;">⚡ Recent <span style="color:var(--crimson)">Activity</span></div>
+          <div class="activity-feed" id="activityFeed">
+            <div style="text-align: center; padding: 2rem; color: #888;">
+              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⏳</div>
+              <div>Loading activity...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DONORS TAB ===== -->
+  <div class="tab-content" id="tab-donors">
+    <div class="section-header" style="margin-top:1.5rem">
+      <div class="section-title">Donors <span>&</span> Sources</div>
+      <button class="btn btn-primary" onclick="window.location.href='register-donor.html'">+ Register Donor / Source</button>
+    </div>
+
+    <div class="panel">
+      <div class="search-bar">
+        <input class="search-input" type="text" placeholder="🔍  Search by name, group, location..." id="searchInput" oninput="filterDonors()">
+        <select class="filter-select" id="filterType" onchange="filterDonors()">
+          <option value="">All Types</option>
+          <option value="Individual">Individual</option>
+          <option value="Hospital">Hospital</option>
+          <option value="Blood Bank">Blood Bank</option>
+          <option value="Organization">Organization</option>
+        </select>
+        <select class="filter-select" id="filterBlood" onchange="filterDonors()">
+          <option value="">All Groups</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>O+</option><option>O-</option>
+          <option>AB+</option><option>AB-</option>
+        </select>
+        <select class="filter-select" id="filterStatus" onchange="filterDonors()">
+          <option value="">All Status</option>
+          <option>Eligible</option>
+          <option>Deferred</option>
+          <option>Ineligible</option>
+        </select>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Name / Source</th>
+              <th>Blood Group</th>
+              <th>Type</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Last Donated</th>
+              <th>Units/Contact</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="donorTable">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 2rem; color: #888;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⏳</div>
+                <div>Loading donors...</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CAMPS TAB ===== -->
+  <div class="tab-content" id="tab-camps">
+    <div class="section-header" style="margin-top:1.5rem">
+      <div class="section-title">Donation <span>Camps</span></div>
+      <button class="btn btn-primary" onclick="openCampModal()">+ Schedule Camp</button>
+    </div>
+    <div class="camps-grid" id="campsGrid"></div>
+  </div>
+
+  <!-- ===== ANALYTICS TAB ===== -->
+  <div class="tab-content" id="tab-analytics">
+    <div class="section-title" style="margin-top:1.5rem; margin-bottom:1.25rem">Donor <span style="color:var(--crimson)">Analytics</span></div>
+    <div class="analytics-grid">
+      <div class="chart-panel">
+        <div class="chart-title">Monthly Donations (2025–26)</div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-title">Donor Source Breakdown</div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 36 36" class="donut" width="90" height="90">
+            <circle cx="18" cy="18" r="15.9" fill="transparent" stroke="#C8102E" stroke-width="3.5" stroke-dasharray="45 55" stroke-dashoffset="25"></circle>
+            <circle cx="18" cy="18" r="15.9" fill="transparent" stroke="#4A90E2" stroke-width="3.5" stroke-dasharray="25 75" stroke-dashoffset="-20"></circle>
+            <circle cx="18" cy="18" r="15.9" fill="transparent" stroke="#4CD08A" stroke-width="3.5" stroke-dasharray="18 82" stroke-dashoffset="-45"></circle>
+            <circle cx="18" cy="18" r="15.9" fill="transparent" stroke="#F5A623" stroke-width="3.5" stroke-dasharray="12 88" stroke-dashoffset="-63"></circle>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#C8102E"></div>Individuals — 45%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#4A90E2"></div>Hospitals — 25%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#4CD08A"></div>Blood Banks — 18%</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#F5A623"></div>Orgs/NGOs — 12%</div>
+          </div>
+        </div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-title">Blood Group Demand vs Supply</div>
+        <div style="overflow-x:auto">
+          <table style="font-size:0.78rem">
+            <thead>
+              <tr>
+                <th>Group</th><th>Supply</th><th>Demand</th><th>Gap</th>
+              </tr>
+            </thead>
+            <tbody id="supplyDemandTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-title">Eligibility Status Distribution</div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top:0.5rem">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.3rem"><span>Eligible</span><span>67.5%</span></div>
+            <div style="height:8px;background:rgba(0,0,0,0.08);border-radius:4px;overflow:hidden"><div style="width:67.5%;height:100%;background:var(--success);border-radius:4px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.3rem"><span>Temporarily Deferred</span><span>22.1%</span></div>
+            <div style="height:8px;background:rgba(0,0,0,0.08);border-radius:4px;overflow:hidden"><div style="width:22.1%;height:100%;background:#F5A623;border-radius:4px"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.3rem"><span>Permanently Ineligible</span><span>10.4%</span></div>
+            <div style="height:8px;background:rgba(0,0,0,0.08);border-radius:4px;overflow:hidden"><div style="width:10.4%;height:100%;background:var(--crimson);border-radius:4px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="donorModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Register Donor / Source</div>
+      <button class="modal-close">✕</button>
+    </div>
+    <form id="donorForm">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Full Name / Organization Name</label>
+          <input class="form-input" id="donorName" type="text" placeholder="e.g. Rajesh Kumar / Apollo Hospital" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Blood Group</label>
+          <select class="form-select" id="donorBlood" required>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Source Type</label>
+          <select class="form-select" id="donorSource" required>
+            <option value="Individual">Individual Donor</option>
+            <option value="Hospital">Hospital</option>
+            <option value="Blood Bank">Blood Bank</option>
+            <option value="Organization">Organization / NGO</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Location / Address</label>
+          <input class="form-input" id="donorLocation" type="text" placeholder="e.g. Banjara Hills, Hyderabad" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact / Phone</label>
+          <input class="form-input" id="donorContact" type="tel" placeholder="9876543210" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Eligibility Status</label>
+          <select class="form-select" id="donorEligibility" required>
+            <option value="Eligible">Eligible</option>
+            <option value="Deferred">Temporarily Deferred</option>
+            <option value="Ineligible">Ineligible</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Register ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CAMP MODAL -->
+<div class="modal-overlay" id="campModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Schedule Donation Camp</div>
+      <button class="modal-close" onclick="closeCampModal()">✕</button>
+    </div>
+    <form id="campForm">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Camp Name</label>
+          <input class="form-input" id="campName" type="text" placeholder="e.g. Community Blood Drive 2026" required>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Organizing Body</label>
+          <input class="form-input" id="campOrganization" type="text" placeholder="e.g. Red Cross Society" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" id="campDate" type="date" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Donors</label>
+          <input class="form-input" id="campTarget" type="number" min="1" placeholder="e.g. 100" required>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Location / Venue</label>
+          <input class="form-input" id="campLocation" type="text" placeholder="e.g. Community Center, Main Street" required>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="campStatus" required>
+            <option value="upcoming">Upcoming</option>
+            <option value="ongoing">Ongoing</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button type="button" class="btn btn-outline" onclick="closeCampModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Schedule Camp ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Donors Table (add this before the modal) -->
+<div class="panel" style="display: none;" id="donorsTablePanel">
+  <table id="donorsTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Blood Type</th>
+        <th>Location</th>
+        <th>Source</th>
+        <th>Contact</th>
+        <th>Eligibility</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script type="module" src="donor_page.js"></script>
+</body>
+</html>

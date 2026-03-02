@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearest Blood Banks - Life-Saving Optimizer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🩸</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #f3eee8;
+  padding: 30px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.header {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.header h1 {
+  font-size: 24px;
+  color: #C21F32;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header p {
+  color: #666;
+  font-size: 14px;
+}
+
+.request-info {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.info-label {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.info-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.blood-group {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(194,31,50,0.1);
+  color: #C21F32;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.results-header h2 {
+  font-size: 18px;
+  color: #333;
+}
+
+.results-count {
+  background: #C21F32;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.banks-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.bank-card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.bank-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border-color: #C21F32;
+}
+
+.bank-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 15px;
+}
+
+.bank-rank {
+  background: #C21F32;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.bank-info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.bank-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.bank-address {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.distance-badge {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.bank-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f8f8f8;
+  border-radius: 12px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.detail-label {
+  font-size: 11px;
+  color: #888;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.detail-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+.units-available {
+  color: #10b981;
+  font-size: 20px;
+}
+
+.bank-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #C21F32;
+  color: white;
+  flex: 1;
+}
+
+.btn-primary:hover {
+  background: #a01828;
+  transform: scale(1.02);
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: #666;
+  padding: 12px 20px;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.no-results {
+  background: white;
+  padding: 60px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.no-results-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.no-results h3 {
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.no-results p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.back-btn {
+  background: #C21F32;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.back-btn:hover {
+  background: #a01828;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>🎯 Nearest Blood Banks Found</h1>
+    <p>Showing blood banks sorted by distance with available stock</p>
+  </div>
+
+  <div class="request-info" id="requestInfo">
+    <!-- Will be populated by JavaScript -->
+  </div>
+
+  <div class="results-header">
+    <h2>Available Blood Banks</h2>
+    <span class="results-count" id="resultsCount">0 Found</span>
+  </div>
+
+  <div class="banks-grid" id="banksGrid">
+    <!-- Will be populated by JavaScript -->
+  </div>
+
+  <div class="no-results" id="noResults" style="display: none;">
+    <div class="no-results-icon">😔</div>
+    <h3>No Blood Banks Found</h3>
+    <p>Unfortunately, we couldn't find any blood banks with the required blood type and sufficient stock in your area.</p>
+    <button class="back-btn" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+  </div>
+</div>
+
+<script type="module" src="nearest-banks.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BloodBridge Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🩸</text></svg>">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background: #F3EEE8;
+}
+
+/* ================= Sidebar ================= */
+.sidebar {
+  width: 240px;
+  background: #2B0000;
+  color: white;
+  padding: 30px 20px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+.logo span {
+  color: #C21F32;
+}
+
+.nav-item {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-item.active {
+  background: #C21F32;
+}
+
+.nav-item:hover {
+  background: #3A0000;
+}
+
+/* ================= Main ================= */
+.main {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #22C55E;
+  border-radius: 50%;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid #D8D3CC;
+  background: white;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #C21F32;
+  color: white;
+  border: none;
+}
+
+/* ================= Stats Cards ================= */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #E8E3DC;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.card h4 {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #8B837A;
+  margin-bottom: 15px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #6B645C;
+}
+
+/* ================= Table Section ================= */
+.table-container {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #E8E3DC;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  padding: 24px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.table-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #D8D3CC;
+  background: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #C21F32;
+  color: white;
+  border: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #F3EEE8;
+}
+
+th {
+  text-align: left;
+  padding: 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #8B837A;
+}
+
+tbody td {
+  padding: 16px 14px;
+  border-top: 1px solid #E8E3DC;
+  font-size: 14px;
+}
+
+.loader {
+  text-align: center;
+  padding: 30px;
+  color: #C21F32;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="logo">Blood<span>Bridge</span></div>
+
+  <div class="nav-item active">Dashboard</div>
+  <div class="nav-item">New Request</div>
+  <div class="nav-item">Find Donors</div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Dashboard</h1>
+
+    <div class="header-right">
+      <div class="live">
+        <div class="live-dot"></div>
+        Live
+      </div>
+
+      <button class="btn">↻ Refresh</button>
+      <button class="btn btn-primary">+ New Request</button>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats">
+    <div class="card">
+      <h4>TOTAL REQUESTS</h4>
+      <p>All time</p>
+    </div>
+
+    <div class="card">
+      <h4>PENDING</h4>
+      <p>Awaiting donors</p>
+    </div>
+
+    <div class="card">
+      <h4>PARTIALLY FULFILLED</h4>
+      <p>Needs more units</p>
+    </div>
+
+    <div class="card">
+      <h4>COMPLETED</h4>
+      <p>Successfully matched</p>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-container">
+
+    <div class="table-header">
+      <h2>Blood Requests</h2>
+
+      <div class="filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Pending</button>
+        <button class="filter-btn">Partial</button>
+        <button class="filter-btn">Completed</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>HOSPITAL</th>
+          <th>BLOOD GROUP</th>
+          <th>UNITS</th>
+          <th>URGENCY</th>
+          <th>PRIORITY SCORE</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="7" class="loader">Loading...</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

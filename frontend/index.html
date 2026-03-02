@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life-Saving Optimizer | Blood Group Matching & Allocation</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🩸</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="landing-page">
+    <!-- Navigation Bar -->
+    <header class="nav-header">
+        <nav class="nav-bar">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon">🩸</span>
+                <span class="logo-text">Life-Saving Optimizer</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link" data-section="about">About us</a></li>
+                <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
+                <li><a href="#how-it-works" class="nav-link" data-section="how">How it works</a></li>
+            </ul>
+            <div class="nav-auth">
+                <span class="user-email" id="userEmail" style="display: none;"></span>
+                <button type="button" class="btn btn-nav" id="loginSignupBtn">Login / Sign up</button>
+                <button type="button" class="btn btn-nav btn-outline" id="logoutBtn" style="display: none;">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main content: Left = information, Right = Donate/Request -->
+    <section class="main-content-grid">
+        <div class="info-right">
+            <section class="rotating-content" aria-live="polite">
+                <div class="rotating-slide active" id="slide-about" data-slide="about">
+                    <div class="slide-inner">
+                        <h2>About us</h2>
+                        <p>Life-Saving Optimizer is a smart healthcare support system that optimizes the identification, matching, and allocation of blood groups during emergencies and routine care. We connect blood banks, hospitals, and donors to reduce delays and save lives.</p>
+                        <ul>
+                            <li>Real-time blood group availability</li>
+                            <li>Donor eligibility & demand tracking</li>
+                            <li>Priority-based allocation for critical cases</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rotating-slide" id="slide-services" data-slide="services">
+                    <div class="slide-inner">
+                        <h2>Services</h2>
+                        <p>We offer blood group compatibility checking, emergency prioritization, donor availability tracking, and optimized resource utilization to minimize wastage and shortages.</p>
+                        <ul>
+                            <li>Blood group compatibility checking</li>
+                            <li>Emergency prioritization</li>
+                            <li>Donor & request management</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rotating-slide" id="slide-how" data-slide="how">
+                    <div class="slide-inner">
+                        <h2>How it works</h2>
+                        <p>Register as a donor or submit a request. Our system matches compatible blood groups, prioritizes emergencies, and helps healthcare providers make quick, accurate decisions.</p>
+                        <ul>
+                            <li>Sign up once — donate or request anytime</li>
+                            <li>We match and allocate efficiently</li>
+                            <li>Track and respond in real time</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slide-dots" id="slideDots" aria-label="Content section">
+                    <button type="button" class="dot active" data-index="0" aria-current="true"></button>
+                    <button type="button" class="dot" data-index="1"></button>
+                    <button type="button" class="dot" data-index="2"></button>
+                </div>
+            </section>
+        </div>
+        <aside class="actions-left">
+            <h2 class="action-heading">What would you like to do?</h2>
+            <div class="action-buttons-stack">
+            <div class="action-card action-card-stack" data-action="donate">
+                <div class="card-icon">🩸</div>
+                <h3>Donate</h3>
+                <p>Register as a donor and help save lives.</p>
+                <button type="button" class="btn btn-primary btn-card" data-go="donate">
+                    Donate
+                </button>
+            </div>
+
+            <!-- Request Card -->
+            <div class="action-card action-card-stack" data-action="request">
+                <div class="card-icon">🚑</div>
+                <h3>Request Blood</h3>
+                <p>Submit a blood request for emergency or medical needs.</p>
+                <button type="button" class="btn btn-primary btn-card" data-go="request">
+                    Request
+                </button>
+            </div>
+        </aside>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+            <h2 id="modalTitle" class="modal-title">Login</h2>
+            <p class="modal-subtitle">One account for both donating and requesting blood.</p>
+            <form class="auth-form modal-form" id="modalLoginForm">
+                <div class="form-group">
+                    <label for="modalEmail">Email or Username</label>
+                    <input type="text" id="modalEmail" placeholder="Enter your email or username" required>
+                </div>
+                <div class="form-group">
+                    <label for="modalPassword">Password</label>
+                    <input type="password" id="modalPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <div class="form-footer">
+                <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
